@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeopardy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="fragen.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="spielbereich">
+        <!-- Startscreen -->
+        <div id="start">
+            <h1>Joes Partey</h1> 
+            <input id="eingabefeld" placeholder="Name eingeben" autofocus>  
+            <button id="hinzufuegen">Hinzufügen</button>
+            <button id="spielstart">Spiel starten</button>
+        </div>    
+            
+        <!-- Spielbrett mit Kategorie und Punktefelder -->
+        <div id="spielbrett" class="versteckt"></div>    
+        <!-- Anzeige für Frage und Antwort -->
+        <div id="fragebildschirm" class="versteckt">
+            <div id="kategorie-punkte"></div>
+            <div id="frage"></div>
+            <div id="antwort-knoepfe">
+                <button id="richtig-knopf">Richtig</button>
+                <button id="falsch-knopf">Falsch</button>
+                <button id="aufloesen-knopf">Auflösen</button>
+            </div>
+            <div id="antwort" class="versteckt"></div>
+            <button id="weiter-knopf" class="versteckt">Weiter</button>
+        </div>    
+        <!-- Spielerliste mit Name und Punktestand -->
+        <div id="spielerliste"></div>
+    </div>
+</body>
+</html>

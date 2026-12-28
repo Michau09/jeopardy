@@ -1,0 +1,222 @@
+/* Spielbereich: so hoch wie das Fenster, Inhalt senkrecht mittig */
+#spielbereich {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 80vw;
+    margin: 0 auto;
+    padding-bottom: 8rem;
+}
+
+/* Spielbrett als Raster 5x6 */
+#spielbrett {
+    /*Als Grid*/
+    display: grid;
+    /*5 Spalten*/
+    grid-template-columns: repeat(5, 1fr);
+    /*6 Zeilen*/
+    grid-template-rows: repeat(6, auto);
+    /*Spaltenweise aufbauen*/
+    grid-auto-flow: column;
+    /*Abstand*/
+    padding-bottom: 8rem;
+    gap: 1rem;
+}
+
+#spielerliste {
+    /* Als Reihe */
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    /* An das Fenster heften, bewegt sich nie mit */
+    position: fixed;
+    /* Abstand zum unteren Fensterrand */
+    bottom: 5rem;
+    /* links und rechts je 10 % Abstand = 80 % Breite wie der Spielbereich */
+    left: 10vw;
+    right: 10vw;
+}
+
+#fragebildschirm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    padding-bottom: 4rem;
+}
+
+/* Richtig, Falsch und Auflösen nebeneinander und mittig */
+#antwort-knoepfe {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Alle Knöpfe im Fragebildschirm größer */
+#fragebildschirm button {
+    font-size: 2rem;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Richtig-Knopf: normal hellgrün, beim Hover kräftig grün */
+#richtig-knopf {
+    background-color: lightgreen;
+}
+
+#richtig-knopf:hover {
+    background-color: green;
+    color: white;
+}
+
+/* Falsch-Knopf: normal hellrot, beim Hover kräftig rot */
+#falsch-knopf {
+    background-color: lightcoral;
+}
+
+#falsch-knopf:hover {
+    background-color: red;
+    color: white;
+}
+
+/* Auflösen-Knopf: beim Hover gelb */
+#aufloesen-knopf:hover {
+    background-color: gold;
+}
+
+/* Wählbare Spieler: Hand-Cursor und weicher Übergang */
+.spieler.auswaehlbar {
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Maus über einem wählbaren Spieler: heller und etwas größer */
+.spieler.auswaehlbar:hover {
+    background-color: rgb(255, 0, 255);
+    transform: scale(1.05);
+}
+
+#start {
+    display: flex;
+    flex-direction: column;
+    /* quer zur Spalte, also waagerecht mittig */
+    align-items: center;
+    /* entlang der Spalte, also senkrecht mittig */
+    justify-content: center;
+    /* Mindesthöhe, damit Platz zum Zentrieren da ist */
+    min-height: 70vh;
+    gap: 1rem;
+}
+
+#start input, #start button {
+    font-size: 2rem;
+    padding: 1rem;
+    width: 25rem;
+}
+
+/* Kategorie, Punkte und Frage */
+.kategorie, .punktefeld, #frage, .spieler, .doppelt, #antwort, #kategorie-punkte {
+    /*Schriftfarbe*/
+    color: black;
+    /*Textpositionierung*/
+    text-align: center;
+    /*Innenabstand*/
+    padding: 1.25rem;
+    /*Schriftgröße*/
+    font-size: 3rem;
+    outline-color: black;
+    outline-width: thick;
+    outline-style: solid;
+}
+
+#kategorie-punkte {
+    background-color: rgb(0, 225, 255);
+}
+
+#antwort {
+    background-color: rgb(0, 162, 255);
+    padding: 5rem;
+}
+
+#weiter-knopf {
+    align-self: center;
+}
+
+.kategorie {
+    /*Hintergrundfarbe*/
+    background-color: blue;
+    /*Textdicke*/
+    font-weight: bold;
+}
+
+/* Überschrift im Bereich #kapitel */
+#start h1 {
+    font-size: 5rem;
+    color: rgb(94, 0, 70);
+    font-family: Georgia, serif;
+    letter-spacing: 0.3rem;
+    text-shadow: 3px 3px 0 rgb(255, 0, 191);
+    margin: 0;
+}
+
+.punktefeld {
+    background-color: lightblue;
+    /*Mit Cursor anklickbar*/
+    cursor: pointer;
+    /* Farbe und Größe ändern sich weich statt ruckartig */
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Maus über einem noch freien Feld: heller und etwas größer */
+.punktefeld:not(.gespielt):hover {
+    background-color: rgb(255, 0, 200);
+    transform: scale(1.05);
+}
+
+.doppelt {
+    background-color: rgb(255, 94, 0);
+}
+
+/*gespieltes Feld*/
+.gespielt {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+.am-zug, .antwortet {
+    outline-width: thick;
+    outline-style: solid;
+}
+
+.am-zug {
+
+    outline-color: red;
+}
+
+.antwortet {
+    outline-color: rgb(255, 0, 255);
+}
+
+#frage {
+    background-color: aqua;
+    padding: 7.5rem;
+}
+
+.spieler {
+    background-color: aquamarine;
+}
+
+.versteckt {
+    display: none!important;
+}
+
+/* Hintergrundbild für die ganze Seite */
+body {
+    background-image: url("bilder/hintergrund.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+}
